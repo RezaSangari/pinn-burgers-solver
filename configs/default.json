@@ -1,0 +1,1 @@
+{"seed": 42, "adam_epochs": 3000, "lbfgs_iters": 750, "n_collocation": 7500, "n_ic": 256, "n_bc": 256, "hidden_layers": 4, "hidden_units": 50, "lr": 0.001, "fdm_nx": 201, "reference_nx": 801, "torch_threads": 4}
