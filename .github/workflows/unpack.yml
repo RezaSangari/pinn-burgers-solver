@@ -11,7 +11,7 @@ jobs:
       - name: Unpack zip contents into repository root
         run: |
           mkdir -p _unpack
-          unzip -o pinn-burgers-solver.zip -d _unpack
+          unzip -o pinn-burgers-solver.zip -d _unpack && find _unpack -type d -name .github -prune -exec rm -rf {} +
           rm pinn-burgers-solver.zip
           count=$(find _unpack -mindepth 1 -maxdepth 1 | wc -l)
           if [ "$count" = "1" ] && [ -d "$(find _unpack -mindepth 1 -maxdepth 1)" ]; then
@@ -20,7 +20,7 @@ jobs:
           else
             cp -a _unpack/. .
           fi
-          rm -rf _unpack .github/workflows/unpack.yml
+          rm -rf _unpack
           git config user.name "Reza Sangari Abiz"
           git config user.email "reza.abiz80@gmail.com"
           git add -A
