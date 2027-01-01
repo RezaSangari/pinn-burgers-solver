@@ -1,0 +1,28 @@
+name: Unpack archive
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  unpack:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Unpack zip contents into repository root
+        run: |
+          mkdir -p _unpack
+          unzip -o pinn-burgers-solver.zip -d _unpack
+          rm pinn-burgers-solver.zip
+          count=$(find _unpack -mindepth 1 -maxdepth 1 | wc -l)
+          if [ "$count" = "1" ] && [ -d "$(find _unpack -mindepth 1 -maxdepth 1)" ]; then
+            inner=$(find _unpack -mindepth 1 -maxdepth 1)
+            cp -a "$inner"/. .
+          else
+            cp -a _unpack/. .
+          fi
+          rm -rf _unpack .github/workflows/unpack.yml
+          git config user.name "Reza Sangari Abiz"
+          git config user.email "reza.abiz80@gmail.com"
+          git add -A
+          git commit -m "Unpack pinn-burgers-solver contents"
+          git push
